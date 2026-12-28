@@ -1,3 +1,3 @@
 # Ava Frommell — Portfolio
 
-Static site deployed on Netlify. `index.html` plus `img/`, `video/` and `resume.pdf`; no build step.
+Static site served by GitHub Pages at avafrommell.com. `index.html` plus `img/`, `video/` and `resume.pdf`; no build step. Contact form posts to Formspree.

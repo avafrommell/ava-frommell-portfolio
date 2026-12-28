@@ -238,7 +238,7 @@ footer .fsoc a:hover{color:var(--acc)}
 
 <div class="view" id="v-contact"><div class="page"><div class="wrap"><h2 class="sec">Contact</h2>
 <div class="cgrid">
-<form class="cform" id="cform" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate><input type="hidden" name="form-name" value="contact"><p hidden><label>Leave blank <input name="bot-field"></label></p>
+<form class="cform" id="cform" action="https://formspree.io/f/xoewrazg" method="POST" novalidate><input type="hidden" name="_subject" value="New message from avafrommell.com"><p hidden><label>Leave blank <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
 <label><span>Name</span><input name="name" autocomplete="name" required maxlength="120"></label>
 <label><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
 <label class="full"><span>Subject</span><input name="subject" maxlength="200" placeholder="Project, collaboration, or just saying hi"></label>
@@ -439,7 +439,7 @@ window.addEventListener('hashchange',route);route();
   [['name',!v.name],['email',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)],['message',!v.message]].forEach(function(x){f[x[0]].classList.toggle('bad',x[1]);if(x[1])bad=true});
   if(bad){st.textContent='Please add your name, a valid email, and a message.';return}
   busy=true;sb.disabled=true;st.textContent='Sending\u2026';
-  try{var r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;
+  try{var r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});if(!r.ok)throw 0;
    f.reset();st.textContent='Thank you \u2014 your message was sent.'}
   catch(err){st.textContent=FAIL}
   busy=false;sb.disabled=false});
