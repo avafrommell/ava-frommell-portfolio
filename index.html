@@ -433,7 +433,7 @@ hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect()
 window.addEventListener('hashchange',route);route();
 
 (function(){var f=document.getElementById('cform');if(!f)return;var st=document.getElementById('cstat'),sb=document.getElementById('csub'),busy=false;
- var FAIL='Messages can\u2019t be sent from this view yet. Please email avafrommell@gmail.com instead.';
+ var FAIL='Something went wrong and your message wasn\u2019t sent. Please email avafrommell@gmail.com instead.';
  f.addEventListener('submit',async function(e){e.preventDefault();if(busy)return;
   var v={name:f.name.value.trim(),email:f.email.value.trim(),subject:f.subject.value.trim(),message:f.message.value.trim()},bad=false;
   [['name',!v.name],['email',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)],['message',!v.message]].forEach(function(x){f[x[0]].classList.toggle('bad',x[1]);if(x[1])bad=true});
