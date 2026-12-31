@@ -208,11 +208,27 @@ footer .fsoc a:hover{color:var(--acc)}
 .gal[data-gal=still] button.thumb{aspect-ratio:auto!important;height:auto!important;overflow:hidden}.gal[data-gal=still] button.thumb img{position:static;display:block;width:100%;height:auto;opacity:1}
 @media(max-width:760px){#v-about .bio-hi{font-size:34px;line-height:1.1;margin:0 0 14px}#v-about .bio p{font-size:14px;line-height:1.6;margin:0 0 12px}#v-about .bio p.bio-lead{font-size:16px;line-height:1.45;margin-bottom:14px}#v-about .bio p:last-child{margin:22px 0 0}}
 @media(max-width:760px){.crow{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.crow .tt{grid-column:1;grid-row:1}.crow .yr{grid-column:2;grid-row:1;text-align:right;align-self:baseline}.crow .c{grid-column:1 / -1}.crow .c[data-l=Type]{font-style:italic;margin-bottom:2px}.crow .c[data-l=Type]::before{content:none}.crow .c::before{font-weight:700;color:var(--fg)}}
+.mtog{display:none}
+@media(max-width:760px){
+header.top .logo{white-space:nowrap}
+.mtog{display:flex;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;margin-right:-8px;padding:8px;background:none;border:0;color:inherit;cursor:pointer;position:relative;z-index:2}
+.mtog span{display:block;height:1.5px;width:24px;background:currentColor;transition:transform .25s ease,opacity .2s ease}
+header.top.open .mtog span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+header.top.open .mtog span:nth-child(2){opacity:0}
+header.top.open .mtog span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+header.top nav#mnav{position:fixed;left:0;right:0;top:var(--hh,65px);bottom:0;background:var(--bg);display:flex;flex-direction:column;gap:0;padding:18px 18px 40px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+header.top.open nav#mnav{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease}
+header.top nav#mnav a{margin:0;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px;letter-spacing:.2em;color:var(--fg)}
+header.top nav#mnav a.cur{color:var(--clayt)}
+header.top.open{background:var(--bg);color:var(--fg);border-bottom:1px solid var(--line)}
+body.mopen{overflow:hidden}
+}
 </style>
 </head>
 <body>
 <header class="top" id="hdr"><a class="logo" href="#home">Ava Frommell</a>
-<nav><a href="#work" data-r="work">Work</a><a href="#about" data-r="about">About</a><a href="#credits" data-r="credits">Credits</a><a href="#contact" data-r="contact">Contact</a></nav></header>
+<button class="mtog" id="mtog" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+<nav id="mnav"><a href="#work" data-r="work">Work</a><a href="#about" data-r="about">About</a><a href="#credits" data-r="credits">Credits</a><a href="#contact" data-r="contact">Contact</a></nav></header>
 
 <main>
 <div class="view" id="v-home">
@@ -466,6 +482,7 @@ window.addEventListener('hashchange',route);route();
  document.addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.gal'))t.classList.add('ld')},true);setInterval(sweep,600);
 })();
 (function(){function hh(){var h=document.getElementById('hdr');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}hh();addEventListener('resize',hh);addEventListener('load',hh);setTimeout(hh,300)})();
+(function(){var h=document.getElementById('hdr'),b=document.getElementById('mtog');if(!h||!b)return;function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.classList.toggle('mopen',o)}b.addEventListener('click',function(){set(!h.classList.contains('open'))});document.querySelectorAll('#mnav a').forEach(function(a){a.addEventListener('click',function(){set(false)})});addEventListener('hashchange',function(){set(false)});addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});addEventListener('resize',function(){if(innerWidth>760)set(false)})})();
 </script>
 </body>
 </html>
