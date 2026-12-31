@@ -63,7 +63,7 @@ h2.sec{font:500 13px var(--sans);letter-spacing:.2em;text-transform:uppercase;co
 .pcard .co,.meta dt,.back{color:var(--acc)!important}
 .pcard .role{font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--clayt);margin-top:6px}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
-.page{padding:98px 0 80px}
+.page{padding:calc(var(--hh,65px) + 33px) 0 80px}
 .page h1{font:clamp(40px,7vw,84px)/1 var(--serif);margin:0 0 10px}
 #pbody h1{font-size:min(44px,5.8vw);white-space:nowrap}
 .meta{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:40px;row-gap:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;margin:30px 0}
@@ -464,6 +464,7 @@ window.addEventListener('hashchange',route);route();
  function sweep(){document.querySelectorAll('.gal button.thumb img:not(.ld)').forEach(function(i){if(i.complete&&i.naturalWidth)i.classList.add('ld')});var H=innerHeight;document.querySelectorAll('.reveal:not(.in)').forEach(function(e){var r=e.getBoundingClientRect();if(r.height&&r.top<H&&r.bottom>0)e.classList.add('in')})}
  document.addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.gal'))t.classList.add('ld')},true);setInterval(sweep,600);
 })();
+(function(){function hh(){var h=document.getElementById('hdr');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}hh();addEventListener('resize',hh);addEventListener('load',hh);setTimeout(hh,300)})();
 </script>
 </body>
 </html>
